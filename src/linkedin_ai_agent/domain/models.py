@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, Field, HttpUrl, computed_field
 
 from .enums import (
     AuditAction,
@@ -250,3 +250,36 @@ class ResearchRun(BaseModel):
     articles_found: int = 0
     articles_dicarded: int = 0
     stories_selected: int = 0
+
+
+class ReviewCriteria(BaseModel):
+    relevance: float = Field(ge=0, le=10)
+    clarity: float = Field(ge=0, le=10)
+    quality: float = Field(ge=0, le=10)
+    tone: float = Field(ge=0, le=10)
+    originality: float = Field(ge=0, le=10)
+
+
+class ContentReview(BaseModel):
+    criteria: ReviewCriteria
+
+    passed: bool
+
+    issues: list[str] = Field(default_factory=list)
+    suggestions: list[str] = Field(default_factory=list)
+
+    reviewed_at: datetime = Field(default_factory=utc_now)
+
+    @computed_field
+    @property
+    def score(self) -> float:
+        scores = [
+            self.criteria.relevance,
+            self.criteria.clarity,
+            self.criteria.quality,
+            self.criteria.tone,
+            self.criteria.originality,
+        ]
+
+        return round(sum(scores) / len(scores), 2)
+    
