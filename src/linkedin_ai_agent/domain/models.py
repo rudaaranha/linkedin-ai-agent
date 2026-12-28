@@ -282,4 +282,3 @@ class ContentReview(BaseModel):
         ]
 
         return round(sum(scores) / len(scores), 2)
-    

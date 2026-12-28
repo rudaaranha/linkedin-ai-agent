@@ -9,6 +9,7 @@ from linkedin_ai_agent.workflow.state import PostState
 
 MAX_REGENERATIONS = 2
 
+
 def research_node(state: PostState) -> dict:
     """Simulate the research phase."""
 

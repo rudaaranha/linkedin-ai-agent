@@ -5,8 +5,8 @@ from langgraph.types import Command
 from linkedin_ai_agent.domain.enums import ApprovalDecision, ContentType
 from linkedin_ai_agent.workflow import graph as workflow_graph
 from linkedin_ai_agent.workflow.graph import (
-    approval_router, 
-    build_graph, 
+    approval_router,
+    build_graph,
     prepare_regeneration_node,
 )
 
@@ -33,7 +33,6 @@ def make_initial_state():
 
 def test_graph_executes_successfully():
     graph = build_graph()
-
 
     config = {
         "configurable": {
@@ -138,7 +137,7 @@ def test_approval_router_sends_rejected_content_back_to_end():
 
     state["approval"] = {
         "decision": ApprovalDecision.REJECT,
-        "feedback": "O assunto não é relevante."
+        "feedback": "O assunto não é relevante.",
     }
 
     assert approval_router(state) == "end"
@@ -149,7 +148,7 @@ def test_approval_router_sends_regeneration_to_prepare_node():
 
     state["approval"] = {
         "decision": ApprovalDecision.REGENERATE,
-        "feedback": "Deixe o texto mais técnico."
+        "feedback": "Deixe o texto mais técnico.",
     }
 
     assert approval_router(state) == "regenerate"
@@ -239,7 +238,7 @@ def test_graph_regenerates_content_and_publishes_aftes_approval(monkeypatch):
         Command(
             resume={
                 "decision": ApprovalDecision.REGENERATE,
-                "feedback": "Deixe o texto mais técnico."
+                "feedback": "Deixe o texto mais técnico.",
             }
         ),
         config=config,

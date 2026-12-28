@@ -24,7 +24,6 @@ def test_post_state_can_be_created():
         "publication": None,
     }
 
-
     assert state["user_id"] == user_id
     assert state["run_id"] == run_id
     assert state["content_type"] == ContentType.NEWS

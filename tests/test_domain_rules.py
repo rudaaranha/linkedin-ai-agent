@@ -12,9 +12,8 @@ from linkedin_ai_agent.domain.rules import (
 )
 
 
-
 def make_content(
-        status:ContentStatus,
+    status: ContentStatus,
 ) -> Content:
     return Content(
         user_id=uuid4(),
@@ -33,8 +32,8 @@ def make_story() -> Story:
 
 
 def make_post_history(
-        content_id,
-        story_id = None,
+    content_id,
+    story_id=None,
 ) -> PostHistory:
     return PostHistory(
         user_id=uuid4(),
@@ -90,21 +89,13 @@ def test_new_story_can_be_published():
 
 
 def test_content_can_enter_queue_when_not_finalized():
-    assert can_queue_content(
-        make_content(ContentStatus.DISCOVERED)
-    ) is True
+    assert can_queue_content(make_content(ContentStatus.DISCOVERED)) is True
 
-    assert can_queue_content(
-        make_content(ContentStatus.RANKED)
-    ) is True
+    assert can_queue_content(make_content(ContentStatus.RANKED)) is True
 
-    assert can_queue_content(
-        make_content(ContentStatus.DRAFTED)
-    ) is True
+    assert can_queue_content(make_content(ContentStatus.DRAFTED)) is True
 
-    assert can_queue_content(
-        make_content(ContentStatus.REVIEWED)
-    ) is True
+    assert can_queue_content(make_content(ContentStatus.REVIEWED)) is True
 
 
 def test_published_content_cannot_enter_queue():
@@ -136,19 +127,25 @@ def test_news_without_score_is_valid():
 
 
 def test_research_is_note_needed_when_queue_is_full():
-    assert should_research(
-        queue_size=4,
-        queue_target=4,
-        last_research_at=None,
-    ) is False
+    assert (
+        should_research(
+            queue_size=4,
+            queue_target=4,
+            last_research_at=None,
+        )
+        is False
+    )
 
 
 def test_research_is_needed_when_queue_is_below_target_and_never_researched():
-    assert should_research(
-        queue_size=2,
-        queue_target=4,
-        last_research_at=None,
-    ) is True
+    assert (
+        should_research(
+            queue_size=2,
+            queue_target=4,
+            last_research_at=None,
+        )
+        is True
+    )
 
 
 def test_research_is_not_needed_during_cooldown():
@@ -156,13 +153,16 @@ def test_research_is_not_needed_during_cooldown():
 
     last_research = now - timedelta(days=7)
 
-    assert should_research(
-        queue_size=2,
-        queue_target=4,
-        last_research_at=last_research,
-        cooldown_days=14,
-        now=now,
-    ) is False
+    assert (
+        should_research(
+            queue_size=2,
+            queue_target=4,
+            last_research_at=last_research,
+            cooldown_days=14,
+            now=now,
+        )
+        is False
+    )
 
 
 def test_research_is_needed_after_cooldown():
@@ -170,10 +170,13 @@ def test_research_is_needed_after_cooldown():
 
     last_research = now - timedelta(days=14)
 
-    assert should_research(
-        queue_size=2,
-        queue_target=4,
-        last_research_at=last_research,
-        cooldown_days=14,
-        now=now
-    ) is True
+    assert (
+        should_research(
+            queue_size=2,
+            queue_target=4,
+            last_research_at=last_research,
+            cooldown_days=14,
+            now=now,
+        )
+        is True
+    )

@@ -5,15 +5,13 @@ from .models import Content, PostHistory, Story
 
 
 def is_story_already_published(
-        story: Story,
-        post_history: list[PostHistory],
+    story: Story,
+    post_history: list[PostHistory],
 ) -> bool:
     """Return True when the story has already been published"""
 
     return any(
-        post.story_id == story.id
-        for post in post_history
-        if post.story_id is not None
+        post.story_id == story.id for post in post_history if post.story_id is not None
     )
 
 
@@ -29,9 +27,9 @@ def can_queue_content(content: Content) -> bool:
 
 
 def can_publish_content(
-        content: Content,
-        post_history: list[PostHistory],
-        story: Story | None = None,
+    content: Content,
+    post_history: list[PostHistory],
+    story: Story | None = None,
 ) -> bool:
     """
     Return True when content satisfies the minumum publication rules.
@@ -52,8 +50,8 @@ def can_publish_content(
 
 
 def meets_news_quality_threshold(
-        score: float | None,
-        minimum_score: float = 7.0,
+    score: float | None,
+    minimum_score: float = 7.0,
 ) -> bool:
     """Return True when a news score reaches the minumum quality threshold"""
 
@@ -64,16 +62,16 @@ def meets_news_quality_threshold(
 
 
 def should_research(
-        queue_size: int,
-        queue_target: int,
-        last_research_at: datetime | None,
-        cooldown_days: int = 14,
-        now: datetime | None = None,
+    queue_size: int,
+    queue_target: int,
+    last_research_at: datetime | None,
+    cooldown_days: int = 14,
+    now: datetime | None = None,
 ) -> bool:
     """
     Return True when the system should perform a new research run.
 
-    Research is needed only when the queue is below its target and 
+    Research is needed only when the queue is below its target and
     the research cooldown has elapsed
     """
 
@@ -89,4 +87,3 @@ def should_research(
     cooldown = timedelta(days=cooldown_days)
 
     return now - last_research_at >= cooldown
-    
